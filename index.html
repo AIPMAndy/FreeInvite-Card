@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FreeInvite Card · Invitation link builder</title>
+<style>
+*{box-sizing:border-box}body{margin:7vh auto;padding:0 24px;max-width:800px;font:16px/1.6 system-ui;background:#f5f3eb;color:#1c241c}a{color:inherit}header{display:flex;align-items:center;justify-content:space-between}h1{font-size:clamp(36px,6vw,64px);line-height:1.05;letter-spacing:-.05em}input,textarea,button{font:inherit;padding:12px;border-radius:10px;border:1px solid #bbc1b5}input,textarea{width:100%;display:block;margin:5px 0 18px}button{cursor:pointer;background:#163d2c;color:white}article{margin:30px 0}footer{margin:32px 0;font-size:14px}output{margin-left:12px}
+</style>
+<header><b>FreeInvite / Card</b><button id="locale">中文</button></header>
+<h1 id="headline"></h1><p id="sub"></p>
+<label><span id="product"></span><input id="name" value="Xiaodou AI" maxlength="50"></label>
+<label><span id="url"></span><input type="url" id="link" value="https://k.a6no1.cn/FreeInvite/"></label>
+<article id="sample"></article><label>HTML<textarea rows="5" id="html" readonly></textarea></label>
+<button id="copy"></button><output></output>
+<footer><a href="https://k.a6no1.cn/FreeInvite/">FreeInvite ↗</a>　<a href="https://metaver.vip/">Andy ↗</a>　<a href="https://www.a6no1.cn/">星觉科技 ↗</a></footer>
+<script>
+const el=id=>document.getElementById(id)
+let zh=navigator.language.startsWith('zh')
+function draw(){
+ const tr=(a,b)=>zh?a:b
+ document.documentElement.lang=tr('zh-CN','en')
+ for(const [k,v] of Object.entries({locale:tr('EN','中文'),headline:tr('给你的产品做一张邀请卡。','Give your invite a home.'),sub:tr('仅填写公开页面地址。请勿粘贴私人邀请码。','Use a public page URL. Never paste a private invitation code.'),product:tr('产品名称','Product name'),url:tr('公开链接','Public URL'),copy:tr('复制 HTML','Copy HTML')}))el(k).textContent=v
+ const out=document.querySelector('output')
+ out.textContent=''
+ el('sample').replaceChildren()
+ el('html').value=''
+ el('copy').disabled=true
+ let target
+ try{target=new URL(el('link').value)}catch{}
+ if(!target||target.protocol!=='https:'||target.username||target.password||!el('name').value.trim()){
+ out.textContent=tr('需要名称和 HTTPS 地址','Add a name and HTTPS URL');return}
+ const a=document.createElement('a')
+ a.style.cssText='display:block;max-width:420px;padding:24px;background:#183d2a;color:#eeffba;font:600 19px/1.4 system-ui;text-decoration:none;border-radius:18px;overflow-wrap:anywhere'
+ a.textContent=el('name').value.trim()+tr(' · 获取邀请 ↗',' · Get an invite ↗')
+ a.href=target.href;a.target='_blank';a.rel='noopener noreferrer'
+ el('sample').append(a);el('html').value=a.outerHTML;el('copy').disabled=false
+}
+el('locale').onclick=()=>{zh=!zh;draw()}
+document.querySelectorAll('input').forEach(i=>i.oninput=draw)
+el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(el('html').value);document.querySelector('output').textContent=zh?'已复制':'Copied'}catch{el('html').select();document.querySelector('output').textContent=zh?'请选择复制':'Copy selected text'}}
+draw()
+</script></html>
