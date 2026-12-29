@@ -1,6 +1,12 @@
 # FreeInvite Card
 
-[**Find a free invitation →**](https://invite.a6no1.cn/?lang=en) · [**领取小豆 AI 邀请码 →**](https://invite.a6no1.cn/)
+[**Find a free invitation →**](https://invite.a6no1.cn/?lang=en) · [**领取小豆 AI 邀请码 →**](https://invite.a6no1.cn/xiaodou)
+
+做邀请卡时，可直接使用以下公开页面，领取后再由用户查看个人邀请。
+
+- [Grok bot 两周试用 / Trial eligibility](https://invite.a6no1.cn/grok-bot)
+- [Muse 推荐码 / Redeem within 48 hours](https://invite.a6no1.cn/muse)
+- [小豆邀请码 / Xiaodou invites](https://invite.a6no1.cn/xiaodou)
 
 Build a bilingual invitation button for your README companion site, launch page or blog. The generator runs offline, with no packages, accounts or analytics. The output is a single HTML link with inline styles. Paste it into a page that supports HTML.
 
