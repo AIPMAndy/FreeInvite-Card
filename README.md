@@ -17,3 +17,7 @@ Build a bilingual invitation button for your README companion site, launch page 
 [FreeKit](https://k.a6no1.cn/) · [Andy](https://metaver.vip/) · [星觉科技](https://www.a6no1.cn/)
 
 MIT license applies only to the files in this repository. The hosted service is separate.
+
+---
+
+微信：`AIPMAndy` · 公司官网：[www.a6no1.cn](https://www.a6no1.cn/) · 个人官网：[metaver.vip](https://metaver.vip/)
